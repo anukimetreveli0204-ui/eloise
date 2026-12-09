@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#f4ece3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#160a0d" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Éloise — ჩანთები</title>
+<meta name="claude:search" content="An online shop for a small handbag boutique called Éloise, written in Georgian. Visitors browse a catalog of shoulder bags, pick a colour, add bags to a cart and place an order paid by bank transfer. Quiet-luxury editorial look: a full-screen campaign photo under a transparent header with the house name centred, sand and burgundy palette, small capital Georgian type. Also known as an e-commerce storefront or handbag store.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://cdn.jsdelivr.net/npm/bpg-nino-mtavruli@1.0.0/css/bpg-nino-mtavruli.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+Georgian:wght@300;400;500;600&family=Noto+Serif+Georgian:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet luxury boutique, editorial and airy; small tracked Mtavruli capitals; talks to the shopper as "შენ".
+   IDEA: a fashion house lookbook — one full-bleed campaign photograph, the house name centred above it.
+   PICTURE: the campaign photo (burgundy woven bag on a cream chaise) filling the first screen, copy set in the empty beige on the left.
+   COLOUR and TYPE: sand #f4ece3 ground, wine #64091a type and accents, hairline rules; Cormorant for the house name, Noto Sans Georgian for everything else.
+   LAYOUT: transparent header (nav | name | cart) over the hero, then collection, how to order, delivery, footer; shop, bag, checkout, order views. */
+:root{color-scheme:light dark;--r:5px;--glass:light-dark(rgba(244,236,227,.72),rgba(24,10,13,.7));--glass2:light-dark(#fbf6f0,#211015);--gb:light-dark(rgba(100,9,26,.12),rgba(255,255,255,.12));--bg:light-dark(#f4ece3,#160a0d);--paper:light-dark(#fffaf5,#211015);--ink:light-dark(#2a0a10,#f5e8dc);--muted:light-dark(#7a585d,#c3a8ac);--wine:#64091a;--wine2:light-dark(#64091a,#e7a3ab);--blush:#e8a3a3;--cream:#f3e5d6;--line:light-dark(#e7d4c4,#3b1f25)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "BPG Nino Mtavruli","Noto Sans Georgian",system-ui,sans-serif;font-weight:400;overflow-x:clip}
+.glass{background:var(--glass2);border:1px solid var(--gb)}
+.up{text-transform:uppercase;letter-spacing:.06em}
+body{text-transform:uppercase;letter-spacing:.04em}input,textarea,select{text-transform:none;letter-spacing:0;font-family:"Noto Sans Georgian",sans-serif!important}
+h1,h2,h3{font-family:"BPG Nino Mtavruli","Noto Sans Georgian",sans-serif;font-weight:600;line-height:1.2;text-wrap:balance;margin:0}
+h1,h2{text-transform:uppercase;letter-spacing:.12em;font-weight:600}
+.lat{font-family:"Cormorant Garamond",serif;letter-spacing:.04em}
+a{color:inherit}img{display:block;max-width:100%}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 30px;border-radius:var(--r);border:0;background:var(--wine);color:#fff8f1;font:600 14px "BPG Nino Mtavruli","Noto Sans Georgian",sans-serif;text-transform:uppercase;letter-spacing:.08em;cursor:pointer;text-decoration:none;transition:background .3s,color .3s}
+.btn:hover{background:#7d1024}
+.btn.ghost{background:transparent;color:var(--wine2);box-shadow:inset 0 0 0 1px currentColor}.btn.ghost:hover{background:var(--wine);color:#fff8f1}
+.lnk{display:inline-flex;align-items:center;gap:12px;color:var(--wine2);text-decoration:none;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;padding:10px 0;border-bottom:1px solid currentColor}
+.lnk i{font-style:normal;transition:transform .3s}.lnk:hover i{transform:translateX(5px)}
+:focus-visible{outline:2.5px solid var(--blush);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.demo{position:fixed;left:16px;bottom:16px;z-index:50;background:var(--blush);color:#3a0710;font-size:12px;padding:6px 12px;border-radius:var(--r);box-shadow:0 6px 18px -8px rgba(58,4,16,.5)}
+@keyframes seal{from{scale:.6;opacity:0}}
+header{position:sticky;top:0;z-index:30;--hc:var(--wine2);transition:background .4s,box-shadow .4s}
+header.solid,body:not(.home) header{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);box-shadow:0 1px 0 var(--gb)}
+.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;max-width:1440px;margin:0 auto;padding:14px max(4vw,16px);height:76px}
+.brand{display:flex;flex-direction:column;align-items:center;text-decoration:none;line-height:1;color:var(--hc)}
+.brand small{font:600 9px "Cormorant Garamond",serif;letter-spacing:.3em}
+.brand b{font:600 26px "Cormorant Garamond",serif;letter-spacing:.14em;margin:2px 0 3px}
+.brand span{font-size:10px;letter-spacing:.14em}
+nav{display:flex;gap:34px}
+nav a{text-decoration:none;font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;padding:10px 0;color:var(--hc);opacity:.9;transition:opacity .2s;border-bottom:1px solid transparent}
+nav a:hover{border-bottom-color:currentColor}
+nav a:hover,nav a.on{opacity:1}
+.act{display:flex;justify-content:flex-end;align-items:center;gap:22px}
+.act a{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:var(--hc);text-decoration:none;opacity:.75}
+.cartb{position:relative;width:44px;height:44px;border:0;background:none;color:var(--hc);cursor:pointer;display:grid;place-items:center}
+.cartb i{position:absolute;top:4px;right:2px;min-width:17px;height:17px;border-radius:9px;background:var(--wine);color:#fff;font:600 10px/17px sans-serif;font-style:normal;text-align:center;padding:0 4px}
+.cartb.bump{animation:bump .5s}@keyframes bump{40%{transform:scale(1.18)}}
+@media(max-width:760px){nav a.x,.act a{display:none}.hd{grid-template-columns:1fr auto 1fr}.brand b{font-size:22px}}
+</style>
+<div class="demo" id="demo">ფასები და საბანკო რეკვიზიტები ჯერ სანიმუშოა</div>
+<header id="hdr"><div class="hd">
+  <nav><a href="#shop" data-n="shop">კატალოგი</a><a href="#home" class="x" data-go="delivery">მიწოდება</a></nav>
+  <a class="brand" href="#home" aria-label="Éloise მთავარი"><small>THE</small><b>ÉLOISE</b><span>ელოისი</span></a>
+  <div class="act"><a href="https://www.instagram.com/_eloise_bags_/">Instagram</a>
+  <button class="cartb" id="cartBtn" aria-label="კალათა"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><i id="cnt">0</i></button></div>
+</div></header>
+
+<main id="v-home" class="view">
+<style>
+.hero{position:relative;margin-top:-76px;height:max(100svh,600px);max-height:1000px;overflow:hidden;background:#dec7b6}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 30%;animation:zoom 2.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes zoom{from{transform:scale(1.08);opacity:.4}}
+.hx{position:absolute;left:max(4vw,16px);top:calc(76px + clamp(40px,13vh,140px));max-width:430px;display:flex;flex-direction:column;gap:20px;animation:rise 1.4s .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+.hx .k{font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--wine)}
+.hx h1{font-size:clamp(28px,3.2vw,44px);line-height:1.25;color:var(--wine)}
+.hx p{margin:0;color:#5b3a3e;font-size:15px;line-height:1.75;max-width:30em}
+.hx .lnk{align-self:flex-start;color:var(--wine)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.scroll-cue{position:absolute;left:50%;bottom:24px;translate:-50% 0;width:1px;height:46px;background:linear-gradient(var(--wine),transparent);animation:cue 2.4s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:760px){.hero{height:auto;max-height:none;display:flex;flex-direction:column;background:var(--bg)}.hero img{position:relative;height:72svh;object-position:72% 30%}.hx{position:static;padding:32px 16px 8px;max-width:none}.scroll-cue{display:none}}
+</style>
+<section class="hero" id="hero">
+  <img src="hero.jpg" srcset="hero-sm.jpg 900w, hero.jpg 1634w" sizes="100vw" alt="მოდელი შეზლონგზე ბორდოსფერი წნული ჩანთით">
+  <h1 class="vh">Éloise — ჩანთები</h1>
+  <span class="scroll-cue" aria-hidden="true"></span>
+</section>
+
+<style>
+.sec-h{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.sec-h h2{font-size:clamp(24px,2.6vw,34px);color:var(--wine2)}.sec-h a{color:var(--wine2);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.08em;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+/* --- hanging rack --- */
+.rack{position:relative;overflow:hidden;background:radial-gradient(90% 120% at 12% -10%,#fbf4ea 0%,rgba(251,244,234,0) 55%),radial-gradient(70% 90% at 100% 110%,#e3cfba 0%,rgba(227,207,186,0) 60%),linear-gradient(180deg,#f3e8dc,#ecdecd);padding:clamp(70px,9vw,140px) 0 clamp(70px,9vw,140px)}
+.rack::before{content:"";position:absolute;inset:-20%;background:repeating-linear-gradient(118deg,rgba(255,252,246,0) 0 9%,rgba(255,252,246,.42) 9% 13%,rgba(255,252,246,0) 13% 22%);filter:blur(26px);opacity:.75;pointer-events:none}
+.rail{position:relative;max-width:1440px;margin:0 auto;padding:0 max(3vw,12px)}
+.rail-in{position:relative}
+.rod{position:relative;z-index:2;height:9px;margin:0 1%;border-radius:6px;background:linear-gradient(180deg,#fbeec8 0%,#d8b46b 38%,#a57d36 72%,#7d5c25 100%);box-shadow:0 8px 14px -8px rgba(70,45,15,.55);opacity:0;transform:scaleX(.7);transition:opacity 1.4s ease,transform 1.8s cubic-bezier(.2,.8,.2,1)}
+.rod::before,.rod::after{content:"";position:absolute;bottom:5px;width:4px;height:clamp(60px,9vw,140px);border-radius:2px;background:linear-gradient(90deg,#8f6b2e,#f3dfa8 45%,#a8823f)}
+.rod::before{left:3%}.rod::after{right:3%}
+.bags{position:relative;z-index:1;display:flex;justify-content:center;align-items:flex-start;margin-top:-5px}
+.hang{position:relative;flex:0 0 auto;width:calc(var(--pc)*1%);margin:0 -.35%;display:block;text-decoration:none;color:inherit;outline-offset:6px;opacity:0;transform:translateY(54px);transition:opacity 1.5s cubic-bezier(.2,.8,.2,1) var(--d),transform 1.9s cubic-bezier(.2,.8,.2,1) var(--d);-webkit-tap-highlight-color:transparent}
+.rack.in .rod{opacity:1;transform:none}.rack.in .hang{opacity:1;transform:none}
+.pend,.lift{transform-origin:var(--ax) 0}
+.lift{transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.hook{display:block;width:clamp(16px,1.5vw,24px);height:auto;margin-left:var(--ax);translate:-50% 0;overflow:visible}
+.hang img{display:block;width:100%;height:auto;margin-top:-3px;filter:drop-shadow(0 26px 20px rgba(70,35,20,.26)) drop-shadow(0 5px 5px rgba(70,35,20,.16));user-select:none;-webkit-user-drag:none}
+.hang:hover .lift,.hang:focus-visible .lift,.hang.tap .lift{transform:translateY(-10px) perspective(800px) rotateY(calc(var(--dir,1)*16deg))}
+.pend.sw{animation:swing 2.8s cubic-bezier(.33,.12,.3,1)}
+.pend.nd{animation:nudge 2.2s cubic-bezier(.33,.12,.3,1)}
+@keyframes swing{0%{transform:rotate(0)}14%{transform:rotate(calc(var(--dir,1)*7deg))}33%{transform:rotate(calc(var(--dir,1)*-4.8deg))}52%{transform:rotate(calc(var(--dir,1)*3deg))}70%{transform:rotate(calc(var(--dir,1)*-1.6deg))}86%{transform:rotate(calc(var(--dir,1)*.6deg))}100%{transform:rotate(0)}}
+@keyframes nudge{0%{transform:rotate(0)}22%{transform:rotate(calc(var(--dir,1)*1.8deg))}48%{transform:rotate(calc(var(--dir,1)*-1.1deg))}74%{transform:rotate(calc(var(--dir,1)*.5deg))}100%{transform:rotate(0)}}
+.hang .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:760px){.rail{overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:0 8vw}.rail::-webkit-scrollbar{display:none}
+ .rail-in{width:max-content;padding-right:8vw}.hang{width:calc(var(--px)*.78px);margin:0 -4px;scroll-snap-align:center}.rod{margin:0}}
+@media (prefers-reduced-motion:reduce){.hang,.rod{opacity:1;transform:none}}
+/* --- our collection --- */
+.coll{padding-top:clamp(56px,7vw,100px)}
+.ctitle{display:flex;align-items:center;gap:clamp(16px,3vw,40px);margin-bottom:clamp(26px,3vw,40px)}
+.ctitle span{flex:1;height:1px;background:color-mix(in srgb,var(--wine2) 35%,transparent)}
+.serif{font:400 clamp(28px,3.4vw,46px)/1.1 "BPG Nino Mtavruli","Noto Sans Georgian",sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--wine2);margin:0;white-space:nowrap}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1vw,14px);margin-bottom:clamp(40px,5vw,64px)}
+.cat{position:relative;aspect-ratio:1.4;overflow:hidden;border:0;padding:0;border-radius:var(--r);cursor:pointer;background:#2a0a10;text-align:left}
+.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.4s cubic-bezier(.2,.8,.2,1),filter .6s}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,5,8,0) 45%,rgba(20,5,8,.62))}
+.cat b{text-transform:uppercase;position:absolute;z-index:1;left:clamp(14px,2vw,26px);bottom:clamp(12px,1.6vw,22px);color:#fff8f1;font:400 clamp(12px,1.05vw,14px) "BPG Nino Mtavruli","Noto Sans Georgian",sans-serif;letter-spacing:.14em;display:flex;gap:12px;align-items:center}
+.cat b i{font-style:normal;transition:transform .4s}
+.cat:hover img{transform:scale(1.1)}.cat:hover b i{transform:translateX(5px)}
+.cat.on{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--wine2)}
+.cat.on b{text-decoration:underline;text-underline-offset:6px}
+@media(max-width:760px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:clamp(16px,2vw,28px)}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.2vw,32px) clamp(14px,1.8vw,26px)}
+@media(max-width:1100px){.g4{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}}
+.card{position:relative;display:flex;flex-direction:column;gap:12px;opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.card.in{opacity:1;transform:none}
+.card a{text-decoration:none;color:inherit}
+.ph{position:relative;display:block;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:#eadccf;transition:box-shadow .6s}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s,transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.ph img+img{opacity:0}
+.card:hover .phw{transform:translateY(-6px)}.card:hover .ph{box-shadow:0 26px 40px -26px rgba(60,15,20,.55)}
+.card:hover .ph img{transform:scale(1.05)}.card:hover .ph img+img{opacity:1}
+.ph .tag{position:absolute;z-index:2;left:12px;top:12px;background:#fbf6f0;color:#64091a;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;padding:5px 10px;border-radius:var(--r)}
+.phw{position:relative;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.qa{position:absolute;z-index:3;left:12px;right:12px;bottom:12px;min-height:44px;border:0;border-radius:var(--r);background:rgba(251,246,240,.94);color:#64091a;font:600 12px "BPG Nino Mtavruli","Noto Sans Georgian",sans-serif;letter-spacing:.08em;cursor:pointer;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s,background .3s}
+.qa:hover{background:#64091a;color:#fff8f1}
+.card:hover .qa,.qa:focus-visible{opacity:1;transform:none}
+@media(hover:none){.qa{opacity:1;transform:none;left:auto;right:10px;width:44px;padding:0;font-size:22px;border-radius:50%}.qa span{display:none}}
+.meta{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.meta h3{font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.1em}.meta .price{font-size:14px;font-weight:500}.price{font-weight:600;color:var(--wine2);white-space:nowrap}
+.dots{display:flex;gap:6px}.dots b{width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 1.5px var(--line)}
+.more{display:flex;justify-content:center;margin-top:clamp(32px,4vw,52px)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1vw,14px)}
+@media(max-width:1100px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:var(--r);background:#2a0a10;opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s,box-shadow .6s}
+.tile.in{opacity:1;transform:none}
+.tile>a{position:absolute;inset:0;color:#fff8f1;text-decoration:none}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.03);transition:transform 1.4s cubic-bezier(.2,.8,.2,1),opacity .7s}
+.tile img+img{opacity:0}
+.tile>a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,5,8,0) 50%,rgba(20,5,8,.66))}
+.tile .tl{position:absolute;z-index:1;left:clamp(14px,1.8vw,24px);right:clamp(14px,1.8vw,24px);bottom:clamp(14px,1.6vw,22px);display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:400 clamp(12px,1.05vw,14px) "BPG Nino Mtavruli","Noto Sans Georgian",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.tile .tl i{font-style:normal;display:inline-block;margin-inline-start:10px;transition:transform .4s}
+.tile .tl small{font-size:inherit;white-space:nowrap;letter-spacing:.06em}
+.tile:hover{box-shadow:0 26px 40px -26px rgba(60,15,20,.6)}
+.tile:hover img{transform:scale(1.09)}.tile:hover img+img{opacity:1}.tile:hover .tl i{transform:translateX(5px)}
+.tile .tag{position:absolute;z-index:2;left:12px;top:12px;background:rgba(251,246,240,.92);color:#64091a;font-size:11px;font-weight:600;letter-spacing:.1em;padding:5px 10px;border-radius:var(--r)}
+.tile .qa{left:auto;right:12px;top:12px;bottom:auto;width:44px;padding:0;font-size:22px;border-radius:50%}.tile .qa span{display:none}
+.tile:hover .qa{opacity:1;transform:none}
+@media(max-width:760px){.tile .tl i{display:none}.tile .tl{flex-direction:column;gap:2px}}
+</style>
+<section class="rack" id="rack" aria-label="ჩანთების საკიდი">
+  <div class="rail"><div class="rail-in"><div class="rod" aria-hidden="true"></div><div class="bags" id="bags"></div></div></div>
+</section>
+<section class="band coll" id="collection"><div class="wrap">
+  <div class="ctitle"><span></span><h2 class="serif">ჩვენი კოლექცია</h2><span></span></div>
+  <div class="tiles" id="homeGrid"></div>
+  <div class="more"><a class="lnk" href="#shop">სრული კატალოგი <i>→</i></a></div>
+</div></section>
+
+<style>
+.how{background:var(--glass2);color:var(--ink);border-block:1px solid var(--gb)}
+.how h2{font-size:clamp(22px,2.4vw,30px);margin-bottom:36px;color:var(--wine2)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;counter-reset:s}
+.steps div{border-top:1px solid var(--wine2);padding-top:22px}
+.steps div::before{counter-increment:s;content:"0" counter(s);display:block;color:var(--wine2);font:500 34px "Cormorant Garamond",serif;margin-bottom:10px}
+.steps h3{font-size:14px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px;color:var(--wine2)}.steps p{margin:0;color:var(--muted)}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+.deliv{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.deliv div{border:1px solid var(--gb);border-radius:var(--r);padding:28px}
+.deliv h3{font-size:14px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:var(--wine2);margin-bottom:8px}.deliv p{margin:0;color:var(--muted)}
+</style>
+<section class="band" id="delivery"><div class="wrap">
+  <div class="sec-h"><h2>მიწოდება და გადახდა</h2></div>
+  <div class="deliv" id="delivBox"></div>
+</div></section>
+</main>
+
+<main id="v-shop" class="view" hidden>
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px;align-items:center}
+.chip{min-height:44px;padding:0 18px;border-radius:var(--r);border:1px solid var(--gb);background:transparent;color:var(--ink);font:500 13px "BPG Nino Mtavruli","Noto Sans Georgian",sans-serif;text-transform:uppercase;letter-spacing:.06em;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .2s,color .2s}
+.chip.on{background:var(--wine);border-color:var(--wine);color:#fff}.chip:hover:not(.on){border-color:var(--wine2)}
+.chip b{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 1px #fff8}
+select{min-height:44px;font:16px "BPG Nino Mtavruli","Noto Sans Georgian",sans-serif;border-radius:var(--r);border:1px solid var(--gb);background:var(--glass2);color:var(--ink);padding:0 12px;margin-inline-start:auto}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+</style>
+<section class="band"><div class="wrap">
+  <div class="sec-h"><h2>კატალოგი</h2></div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="shopGrid"></div>
+</div></section>
+</main>
+
+<main id="v-bag" class="view" hidden>
+<style>
+.pd{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:var(--r);background:#eadccf;scrollbar-width:none}
+.gal img{flex:0 0 100%;width:100%;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:center}
+.thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.thumbs button{width:64px;height:76px;padding:0;border-radius:var(--r);overflow:hidden;border:2px solid transparent;cursor:pointer;background:none}
+.thumbs button.on{border-color:var(--wine2)}.thumbs img{width:100%;height:100%;object-fit:cover}
+.gw{position:relative}.gw .nv{position:absolute;top:50%;translate:0 -50%;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.8);background:rgba(255,250,246,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#64091a;font-size:20px;cursor:pointer}
+.gw .p{left:10px}.gw .n{right:10px}
+.info{display:flex;flex-direction:column;gap:18px;position:sticky;top:110px;padding:8px 0 0}
+.info h1{font-size:clamp(28px,3.4vw,40px);color:var(--wine2)}.info .price{font-size:24px;font-weight:500}
+.info p{margin:0;color:var(--muted)}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{min-height:44px;padding:0 16px 0 8px;border-radius:var(--r);border:1px solid var(--gb);background:var(--glass2);color:var(--ink);font:500 13px "BPG Nino Mtavruli","Noto Sans Georgian",sans-serif;text-transform:uppercase;letter-spacing:.06em;display:flex;align-items:center;gap:8px;cursor:pointer}
+.sw button b{width:26px;height:26px;border-radius:var(--r);box-shadow:inset 0 0 0 1px #fff5}.sw button.on{border-color:var(--wine2)}
+.info ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--gb)}.info li{padding:12px 0;border-bottom:1px solid var(--gb);font-size:14px}
+.back{display:inline-block;margin-bottom:18px;color:var(--wine2);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.08em;text-decoration:none;padding:8px 0}
+.note{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:760px){.pd{grid-template-columns:1fr}.info{position:static}}
+</style>
+<section class="band"><div class="wrap"><a class="back" href="#shop">← კატალოგი</a><div class="pd" id="pd"></div></div></section>
+</main>
+
+<main id="v-checkout" class="view" hidden>
+<style>
+.co{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+form{display:flex;flex-direction:column;gap:16px}
+label{display:flex;flex-direction:column;gap:6px;font-weight:500;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+input,textarea{font:16px "BPG Nino Mtavruli","Noto Sans Georgian",sans-serif;padding:12px 14px;min-height:50px;border-radius:var(--r);border:1px solid var(--gb);background:var(--glass2);color:var(--ink);transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus{outline:0;border-color:var(--wine2);box-shadow:0 0 0 3px rgba(232,163,163,.45)}
+input:invalid:not(:placeholder-shown){border-color:#c0394b}
+.radio{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.radio label{flex-direction:row;align-items:center;gap:10px;border:1px solid var(--gb);border-radius:var(--r);padding:12px 14px;background:var(--glass2);cursor:pointer;font-weight:400;text-transform:none;letter-spacing:0;font-size:15px}
+.radio label:has(input:checked){border-color:var(--wine2)}.radio input{min-height:auto;accent-color:#64091a;width:18px;height:18px}
+.sum{background:var(--glass2);border:1px solid var(--gb);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:12px;position:sticky;top:96px}
+.sum h3{color:var(--wine2);text-transform:uppercase;letter-spacing:.06em;font-size:16px}
+.li{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center}
+.li img{width:56px;height:68px;object-fit:cover;border-radius:var(--r)}.li small{color:var(--muted);display:block}
+.tot{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px}.tot.big{font-weight:600;font-size:19px;color:var(--wine2)}
+.err{color:#c0394b;font-size:14px;margin:0}
+@media(max-width:760px){.co{grid-template-columns:1fr}.sum{position:static;order:-1}}
+</style>
+<section class="band"><div class="wrap">
+  <div class="sec-h"><h2>შეკვეთის გაფორმება</h2></div>
+  <div class="co">
+    <form id="form" novalidate>
+      <label>სახელი და გვარი<input name="name" required autocomplete="name" placeholder=" "></label>
+      <label>ტელეფონი<input name="phone" required type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+ ]{9,16}" placeholder="5XX XX XX XX"></label>
+      <div class="radio" id="dlv"></div>
+      <label>ქალაქი / სოფელი<input name="city" required placeholder=" "></label>
+      <label>მისამართი<input name="address" required autocomplete="street-address" placeholder=" "></label>
+      <label>კომენტარი (არასავალდებულო)<textarea name="note" rows="3" placeholder="მაგ.: საჩუქრად მინდა შეფუთვა"></textarea></label>
+      <p class="err" id="err" hidden>გთხოვ, შეავსე ყველა სავალდებულო ველი.</p>
+      <button class="btn" type="submit">შეკვეთის დადასტურება</button>
+    </form>
+    <aside class="sum" id="sum"></aside>
+  </div>
+</div></section>
+</main>
+
+<main id="v-order" class="view" hidden>
+<style>
+.ok{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.ok .badge{width:72px;height:72px;border-radius:50%;background:var(--wine);display:grid;place-items:center;animation:seal .8s both}
+.ok h2{font-size:clamp(26px,3vw,36px);color:var(--wine2)}
+.bank{background:var(--glass2);border:1px solid var(--gb);border-radius:var(--r);padding:6px 22px}
+.pr{display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr) auto;align-items:center;gap:10px 14px;padding:14px 0;border-bottom:1px solid var(--line)}.pr:last-child{border:0}
+.pr>span{color:var(--muted);font-size:13px}.pr b{font-weight:600;white-space:nowrap;text-transform:none}.pr b .iban{white-space:normal;word-break:break-all}.iban{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em}
+@media(max-width:600px){.pr{grid-template-columns:minmax(0,1fr) auto}.pr>span{grid-column:1/-1}}
+.st{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:7px 14px;border-radius:var(--r);background:#f6e3c8;color:#7a4a10;font-size:12px;font-weight:600;letter-spacing:.06em}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:#d08a26;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.paygrid{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:22px;align-items:start}
+.qr{display:none;flex-direction:column;gap:10px;align-items:center;text-align:center;padding:18px;border:1px solid var(--gb);border-radius:var(--r);background:#fff}
+.qr div{width:180px;height:180px}.qr svg{width:100%;height:100%;display:block}.qr p{margin:0;font-size:12px;color:#5b3a3e;line-height:1.5}
+@media(min-width:900px) and (pointer:fine){.qr{display:flex}}
+@media not ((min-width:900px) and (pointer:fine)){.paygrid{grid-template-columns:minmax(0,1fr)}}
+.psteps{margin:0;padding-inline-start:22px;display:grid;gap:8px}.psteps b{text-transform:none}
+.pnote{margin:0;font-size:13px;color:var(--muted);border-inline-start:2px solid var(--wine2);padding-inline-start:12px}
+.cp{min-height:36px;padding:0 14px;border-radius:var(--r);border:1px solid var(--wine2);background:none;color:var(--wine2);cursor:pointer;font:600 12px "BPG Nino Mtavruli","Noto Sans Georgian",sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.ok .row{display:flex;flex-wrap:wrap;gap:12px}
+</style>
+<section class="band"><div class="ok" id="ok"></div></section>
+</main>
+
+<main id="v-pay" class="view" hidden>
+<section class="band"><div class="ok" id="pay"></div></section>
+</main>
+
+<style>
+.scrim{position:fixed;inset:0;background:rgba(26,4,8,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);z-index:40;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);border-left:1px solid var(--gb);z-index:41;transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s;visibility:hidden;display:flex;flex-direction:column}
+.drawer.on{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.8,.2,1);box-shadow:-20px 0 50px #0003}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
+.dh h3{color:var(--wine2);text-transform:uppercase;letter-spacing:.06em;font-size:18px}.xb{width:44px;height:44px;border-radius:50%;border:0;background:var(--paper);color:var(--ink);font-size:20px;cursor:pointer}
+.db{flex:1;overflow:auto;padding:18px 22px;display:flex;flex-direction:column;gap:16px}
+.qty{display:flex;align-items:center;gap:4px;margin-top:6px}.qty button{width:32px;height:32px;border-radius:var(--r);border:1.5px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.rm{border:0;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;font:13px "BPG Nino Mtavruli","Noto Sans Georgian",sans-serif;padding:6px 0}
+.df{padding:18px 22px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.fly{position:fixed;z-index:60;border-radius:var(--r);object-fit:cover;pointer-events:none;transition:all .8s cubic-bezier(.5,-.2,.6,1)}
+footer{background:var(--wine);color:#f3dcdc;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+footer b{font:700 26px "Cormorant Garamond",serif;color:#fff;letter-spacing:.1em}footer a{color:#fff}
+</style>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="კალათა">
+  <div class="dh"><h3>კალათა</h3><button class="xb" id="close" aria-label="დახურვა">✕</button></div>
+  <div class="db" id="items"></div>
+  <div class="df" id="dfoot"></div>
+</aside>
+<footer class="band"><div class="wrap">
+  <div><b>ÉLOISE</b><div>ელოისი · bags &amp; accessories</div></div>
+  <div>Instagram: <a href="https://www.instagram.com/_eloise_bags_/">@_eloise_bags_</a></div>
+  <div>© <span id="yr"></span> Éloise</div>
+</div></footer>
+
+<script>
+{
+const CONFIG={
+  demo:true,
+  // Google Sheets: ცხრილის „Publish to web → CSV“ ბმული ჩასვი ბრჭყალებში. ცარიელი თუ დარჩა, ქვემოთ ჩაწერილი ჩანთები გამოჩნდება.
+  sheetCsv:'https://docs.google.com/spreadsheets/d/1mCPG2Wr66L5z71JAdIGZSX8nDD3OXcETt0m-vAOQ-DY/gviz/tq?tqx=out:csv&headers=1&gid=0',
+  settingsCsv:'https://docs.google.com/spreadsheets/d/1mCPG2Wr66L5z71JAdIGZSX8nDD3OXcETt0m-vAOQ-DY/gviz/tq?tqx=out:csv&headers=1&gid=726257152',
+  currency:'₾',
+  bank:{recipient:'',bank:'',iban:''},
+  delivery:[{id:'tb',name:'თბილისში',fee:5,time:'1–2 სამუშაო დღე'},{id:'rg',name:'რეგიონებში',fee:8,time:'2–4 სამუშაო დღე'}],
+  instagram:'https://www.instagram.com/_eloise_bags_/',
+  igDirect:'https://ig.me/m/_eloise_bags_'
+};
+const IMGDIR='';const I=n=>IMGDIR+n+'.jpg';
+let P=[
+ {id:'baguette',cat:'shoulder',name:'ბაგეტი',price:45,tag:'ახალი',desc:'კლასიკური ბაგეტის ფორმა, მბზინავი ზედაპირი და ოქროსფერი საკეტი. მოკლე სახელური მხარზე კომფორტულად ზის, შიგნით კი ელვიანი ჯიბეა.',det:['ოქროსფერი ლითონის საკეტი','შიდა ჯიბე ელვით','მოკლე სახელური, მხარზე სატარებელი'],colors:[{n:'ბორდო',h:'#3f1018',im:[1,2,3,4,5,6].map(i=>I('baguette-'+i))}]},
+ {id:'bow',cat:'statement',name:'ბანტი',price:35,desc:'წაგრძელებული ჩანთა ბანტით, ლითონის რგოლებითა და პატარა გულის ფორმის ბრელოკით. აირჩიე შენი ფერი: წითელი თუ შავი.',det:['ბანტი და დეკორატიული თასმები','ვერცხლისფერი გულის ბრელოკი','გრძელი სახელურები'],colors:[{n:'წითელი',h:'#8e1420',im:[I('bow-red')]},{n:'შავი',h:'#141012',im:[I('bow-black')]}]},
+ {id:'suede',cat:'shoulder',name:'ზამშის ფლეპი',price:59,desc:'რბილი ზამშის ტექსტურა, ფართო ფლეპი და გრძელი მომრგვალებული სახელურები. თბილი და ელეგანტური არჩევანია ცივი სეზონისთვის.',det:['ზამშის ტექსტურა','ფართო ფლეპი','გრძელი სახელურები'],colors:[{n:'ბორდო',h:'#5a1420',im:[I('suede-burgundy')]},{n:'ნაცრისფერი',h:'#4a4746',im:[I('suede-grey')]}]},
+ {id:'buckle',cat:'shoulder',name:'ბალთა',price:35,desc:'შავი მბზინავი ჩანთა ვერცხლისფერი ბალთებითა და ღვედებით. ხასიათიანი დეტალია ყველაზე მარტივ სამოსზეც.',det:['ვერცხლისფერი ბალთები','რეგულირებადი ღვედის დეტალი','მხარზე სატარებელი'],colors:[{n:'შავი',h:'#141012',im:[I('buckle-black')]}]},
+ {id:'hobo',cat:'hobo',name:'ჰობო',price:35,desc:'რბილი, მოცულობითი ჰობო-ჩანთა მათთვის, ვისთვისაც კომფორტი პრიორიტეტია. ტილოსავით რბილია და ყოველდღიური ნივთებიც თავისუფლად ეტევა.',det:['რბილი, მოცულობითი ფორმა','ერთი ფართო სახელური','ყოველდღიური ზომა'],colors:[{n:'შავი',h:'#141012',im:[I('hobo-black')]},{n:'შოკოლადისფერი',h:'#3a2620',im:[I('hobo-brown')]}]},
+ {id:'chain',cat:'chain',name:'ჯაჭვი',price:49,desc:'რბილი, ოდნავ ნაოჭიანი ჩანთა ტყავის თასმაში ჩაწნული ჯაჭვის სახელურით და ლითონის ფირფიტით.',det:['ჩაწნული ჯაჭვის სახელური','ლითონის დეკორატიული ფირფიტა','ფლეპით იხურება'],colors:[{n:'შავი',h:'#141012',im:[I('chain-black')]}]}
+];
+const $=s=>document.querySelector(s),cur=n=>n+' '+CONFIG.currency;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let cart=[];try{cart=JSON.parse(localStorage.getItem('eloise-cart')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('eloise-cart',JSON.stringify(cart))}catch(e){}};
+const byId=id=>P.find(p=>p.id===id);
+if(!CONFIG.demo)$('#demo').hidden=true;
+$('#yr').textContent=new Date().getFullYear();
+
+/* cards */
+const card=p=>{const a=p.colors[0].im[0],b=(p.colors[1]||{}).im?.[0]||p.colors[0].im[1];
+ return `<div class="card"><div class="phw"><a class="ph" href="#bag-${p.id}" aria-label="${esc(p.name)}">${p.tag?`<span class="tag">${esc(p.tag)}</span>`:''}<img src="${a}" alt="${esc(p.name)}" loading="lazy">${b?`<img src="${b}" alt="" loading="lazy">`:''}</a>${p.sold?'':`<button class="qa" data-add="${p.id}" aria-label="${esc(p.name)} — კალათაში დამატება">+<span> კალათაში</span></button>`}</div>
+ <a href="#bag-${p.id}"><div class="meta"><h3>${esc(p.name)}</h3><span class="price">${cur(p.price)}</span></div></a><div class="dots">${p.colors.map(c=>`<b style="background:${c.h}" title="${esc(c.n)}"></b>`).join('')}</div></div>`};
+const io=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),i*90);io.unobserve(e.target)}}),{threshold:.12});
+const reveal=el=>el.querySelectorAll('.card').forEach(c=>RM?c.classList.add('in'):io.observe(c));
+const CATS=[['shoulder','მხრის ჩანთები','baguette-3','50% 45%'],['chain','ჯაჭვიანი ჩანთები','chain-black','45% 40%'],['hobo','ჰობო ჩანთები','hobo-brown','50% 40%'],['statement','გამორჩეული ჩანთები','bow-red','55% 35%']];
+let fK='all';
+const drawCats=()=>{$('#cats').innerHTML=CATS.map(([k,l,im,pos])=>`<button class="cat ${fK===k?'on':''}" data-cat="${k}" aria-pressed="${fK===k}"><img src="${I(im)}" alt="" loading="lazy" style="object-position:${pos}"><b>${l} <i>→</i></b></button>`).join('')};
+const tile=p=>{const a=p.colors[0].im[0],b=(p.colors[1]||{}).im?.[0]||p.colors[0].im[1];
+ return `<div class="tile"><a href="#bag-${p.id}" aria-label="${esc(p.name)}, ${cur(p.price)}"><img src="${a}" alt="${esc(p.name)}" loading="lazy">${b?`<img src="${b}" alt="" loading="lazy">`:''}<span class="tl"><span>${esc(p.name)}<i>→</i></span><small>${cur(p.price)}</small></span></a>${p.tag?`<span class="tag">${esc(p.tag)}</span>`:''}${p.sold?'':`<button class="qa" data-add="${p.id}" aria-label="${esc(p.name)} — კალათაში დამატება">+<span> კალათაში</span></button>`}</div>`};
+const drawHome=()=>{$('#homeGrid').innerHTML=P.map(tile).join('');$('#homeGrid').querySelectorAll('.tile').forEach(c=>RM?c.classList.add('in'):io.observe(c))};
+drawHome();
+/* quick add from any product grid */
+document.addEventListener('click',e=>{const q=e.target.closest('[data-add]');if(!q)return;e.preventDefault();const im=(q.closest('.phw')||q.closest('.tile'))?.querySelector('img');add(q.dataset.add,0,null,im)});
+
+/* hanging rack: each bag is its own element, pivoting on its hook */
+const RACK=[['chain','chain',0,224,367,.605],['suede-burgundy','suede',0,199,298,.523],['bow-red','bow',0,187,330,.43],['suede-grey','suede',1,202,312,.46],['buckle','buckle',0,221,301,.52],['hobo-brown','hobo',1,193,324,.503],['baguette','baguette',0,171,298,.477],['hobo-black','hobo',0,217,305,.412]];
+const HOOK='<svg class="hook" viewBox="0 0 24 44" aria-hidden="true"><defs><linearGradient id="hg" x1="0" x2="1"><stop offset="0" stop-color="#8f6b2e"/><stop offset=".45" stop-color="#f3dfa8"/><stop offset="1" stop-color="#a8823f"/></linearGradient></defs><path d="M12 2c-5 0-7 3.2-7 6.4S8 14 12 14v18c0 4.2-3 7-6.8 7" fill="none" stroke="url(#hg)" stroke-width="2.6" stroke-linecap="round"/></svg>';
+const TW=RACK.reduce((s,b)=>s+b[3],0);
+const drawRack=()=>{$('#bags').innerHTML=RACK.map(([f,id,c,w,h,ax],i)=>{const p=byId(id),nm=p?p.name+(p.colors[c]?' — '+p.colors[c].n:''):'';
+ return `<a class="hang" href="#bag-${id}--${c}" style="--pc:${(w/TW*100*1.07).toFixed(2)};--px:${w};--ax:${(ax*100).toFixed(1)}%;--d:${(i*.13+.25).toFixed(2)}s"><div class="pend"><div class="lift">${HOOK}<img src="${IMGDIR}rack-${f}.webp" alt="" width="${w}" height="${h}" loading="lazy" draggable="false"></div></div><span class="vh">${esc(nm)}</span></a>`}).join('')};
+drawRack();
+const rack=$('#rack');
+if(RM)rack.classList.add('in');else new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){rack.classList.add('in');o.disconnect()}}),{threshold:.22}).observe(rack);
+const swing=(h,dir)=>{if(RM)return;const all=[...document.querySelectorAll('.hang')],i=all.indexOf(h);
+ const play=(el,cls)=>{if(!el)return;const p=el.querySelector('.pend');el.style.setProperty('--dir',dir);p.classList.remove('sw','nd');void p.offsetWidth;p.classList.add(cls)};
+ play(h,'sw');play(all[i-1],'nd');play(all[i+1],'nd')};
+$('#bags').addEventListener('pointerover',e=>{const h=e.target.closest('.hang');if(!h||e.pointerType==='touch'||h.contains(e.relatedTarget))return;const r=h.getBoundingClientRect();swing(h,e.clientX<r.left+r.width/2?1:-1)});
+$('#bags').addEventListener('focusin',e=>{const h=e.target.closest('.hang');if(h)swing(h,1)});
+$('#bags').addEventListener('pointerdown',e=>{const h=e.target.closest('.hang');if(!h||e.pointerType!=='touch')return;h.dataset.touch=1;h.classList.add('tap');setTimeout(()=>h.classList.remove('tap'),900);swing(h,1)});
+$('#bags').addEventListener('click',e=>{const h=e.target.closest('.hang');if(!h||!h.dataset.touch)return;e.preventDefault();delete h.dataset.touch;setTimeout(()=>{location.hash=h.getAttribute('href').slice(1)},RM?0:520)});
+
+
+/* shop filters */
+let colors=[...new Map(P.flatMap(p=>p.colors).map(c=>[c.n,c.h])).entries()];
+let fC='all',sort='new';
+const drawShop=()=>{
+ $('#chips').innerHTML=`<button class="chip ${fC==='all'?'on':''}" data-c="all">ყველა</button>`+colors.map(([n,h])=>`<button class="chip ${fC===n?'on':''}" data-c="${n}"><b style="background:${h}"></b>${n}</button>`).join('')+
+ `<select id="sort" aria-label="დალაგება"><option value="new">ახალი პირველად</option><option value="lo">ფასი: ზრდადობით</option><option value="hi">ფასი: კლებადობით</option></select>`;
+ $('#sort').value=sort;
+ let L=P.filter(p=>fC==='all'||p.colors.some(c=>c.n===fC));
+ if(sort==='lo')L=[...L].sort((a,b)=>a.price-b.price);if(sort==='hi')L=[...L].sort((a,b)=>b.price-a.price);
+ $('#shopGrid').innerHTML=L.length?L.map(card).join(''):'<p class="empty">ამ ფერში ჩანთა ჯერ არ გვაქვს.</p>';reveal($('#shopGrid'));
+};
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){fC=b.dataset.c;drawShop()}});
+$('#chips').addEventListener('change',e=>{if(e.target.id==='sort'){sort=e.target.value;drawShop()}});
+
+/* product */
+let cp=null,ci=0;
+const drawBag=key=>{const [id,c]=key.split('--');const p=byId(id);if(!p)return go('shop');cp=p;ci=Math.min(+c||0,p.colors.length-1);drawPD()};
+const drawPD=()=>{const p=cp,c=p.colors[ci];
+ $('#pd').innerHTML=`<div><div class="gw"><div class="gal" id="gal">${c.im.map(s=>`<img src="${s}" alt="${p.name}, ${c.n}">`).join('')}</div>
+ ${c.im.length>1?'<button class="nv p" data-d="-1" aria-label="წინა">‹</button><button class="nv n" data-d="1" aria-label="შემდეგი">›</button>':''}</div>
+ ${c.im.length>1?`<div class="thumbs" id="th">${c.im.map((s,i)=>`<button data-i="${i}" class="${i?'':'on'}" aria-label="ფოტო ${i+1}"><img src="${s}" alt=""></button>`).join('')}</div>`:''}</div>
+ <div class="info"><h1>${p.name}</h1><div class="price">${cur(p.price)}</div><p>${p.desc}</p>
+ <div><div style="font-weight:500;margin-bottom:8px">ფერი: ${c.n}</div><div class="sw" id="sw">${p.colors.map((k,i)=>`<button data-k="${i}" class="${i===ci?'on':''}"><b style="background:${k.h}"></b>${k.n}</button>`).join('')}</div></div>
+ ${p.sold?'<button class="btn" disabled style="opacity:.5;cursor:default">გაყიდულია</button>':'<button class="btn" id="add">კალათაში დამატება</button>'}
+ <ul>${p.det.map(d=>`<li>${d}</li>`).join('')}</ul>
+ <div class="note">გადახდა: მხოლოდ საბანკო გადარიცხვით. მიწოდება: ${CONFIG.delivery.map(d=>`${d.name} ${cur(d.fee)}`).join(', ')}.</div></div>`;
+ const g=$('#gal');
+ g.addEventListener('scroll',()=>{const i=Math.round(g.scrollLeft/g.clientWidth);document.querySelectorAll('#th button').forEach((b,j)=>b.classList.toggle('on',i===j))},{passive:true});
+};
+const toImg=i=>{const g=$('#gal');g.scrollTo({left:i*g.clientWidth,behavior:RM?'auto':'smooth'})};
+$('#pd').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.k){ci=+t.dataset.k;drawPD()}
+ else if(t.dataset.i)toImg(+t.dataset.i);
+ else if(t.dataset.d){const g=$('#gal'),n=cp.colors[ci].im.length;toImg((Math.round(g.scrollLeft/g.clientWidth)+ +t.dataset.d+n)%n)}
+ else if(t.id==='add')add(cp.id,ci,t)});
+addEventListener('keydown',e=>{if(!$('#v-bag').hidden&&$('#gal')&&(e.key==='ArrowLeft'||e.key==='ArrowRight')&&!e.target.closest('input,textarea,select')){const g=$('#gal'),n=cp.colors[ci].im.length;toImg(Math.max(0,Math.min(n-1,Math.round(g.scrollLeft/g.clientWidth)+(e.key==='ArrowRight'?1:-1))))}
+ if(e.key==='Escape')openCart(false)});
+
+/* cart */
+const add=(id,c,btn,srcImg)=>{const pr=byId(id);if(!pr||pr.sold)return;const f=cart.find(x=>x.id===id&&x.c===c);f?f.q++:cart.push({id,c,q:1});save();drawCart();
+ const src=srcImg||$('#gal img'),cb=$('#cartBtn');
+ if(src&&!RM){const r=src.getBoundingClientRect(),t=cb.getBoundingClientRect(),im=src.cloneNode();im.className='fly';Object.assign(im.style,{left:r.left+'px',top:Math.max(r.top,0)+'px',width:r.width+'px',height:r.height+'px'});document.body.append(im);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>Object.assign(im.style,{left:t.left+'px',top:t.top+'px',width:'46px',height:'46px',opacity:.3,borderRadius:'50%'})));
+  setTimeout(()=>{im.remove();cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump')},800)}
+ if(btn){btn.textContent='დაემატა ✓';setTimeout(()=>btn.textContent='კალათაში დამატება',1600)}};
+const lines=()=>cart.filter(x=>byId(x.id)).map(x=>{const p=byId(x.id),c=p.colors[x.c]||p.colors[0];return{...x,p,col:c,sum:p.price*x.q}});
+const sub=()=>lines().reduce((s,l)=>s+l.sum,0);
+const drawCart=()=>{const L=lines();$('#cnt').textContent=L.reduce((s,l)=>s+l.q,0);
+ $('#items').innerHTML=L.length?L.map((l,i)=>`<div class="li"><img src="${l.col.im[0]}" alt=""><div><b>${l.p.name}</b><small>${l.col.n}</small>
+  <div class="qty"><button data-q="${i}" data-v="-1" aria-label="მოკლება">−</button><span style="min-width:24px;text-align:center">${l.q}</span><button data-q="${i}" data-v="1" aria-label="მომატება">+</button></div>
+  <button class="rm" data-r="${i}">წაშლა</button></div><span class="price">${cur(l.sum)}</span></div>`).join(''):'<p class="empty">კალათა ჯერ ცარიელია.</p>';
+ $('#dfoot').innerHTML=L.length?`<div class="tot big"><span>ჯამი</span><span>${cur(sub())}</span></div><a class="btn" href="#checkout" id="toCo">შეკვეთის გაფორმება</a>`:`<a class="btn ghost" href="#shop" id="toCo">კატალოგის ნახვა</a>`};
+$('#items').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const L=lines();
+ if(t.dataset.q){const l=L[+t.dataset.q],x=cart.find(y=>y.id===l.id&&y.c===l.c);x.q+= +t.dataset.v;if(x.q<1)cart.splice(cart.indexOf(x),1)}
+ if(t.dataset.r){const l=L[+t.dataset.r];cart=cart.filter(y=>!(y.id===l.id&&y.c===l.c))}
+ save();drawCart();if(!$('#v-checkout').hidden)drawSum()});
+const openCart=o=>{$('#drawer').classList.toggle('on',o);$('#scrim').classList.toggle('on',o)};
+$('#cartBtn').onclick=()=>openCart(true);$('#close').onclick=$('#scrim').onclick=()=>openCart(false);
+$('#dfoot').addEventListener('click',e=>{if(e.target.id==='toCo')openCart(false)});
+
+/* delivery + checkout */
+const drawDeliv=()=>{$('#delivBox').innerHTML=CONFIG.delivery.map(d=>`<div><h3>${d.name} · ${cur(d.fee)}</h3><p>${d.time}, თანხის მიღებიდან.</p></div>`).join('')+
+ `<div><h3>გადახდა გადარიცხვით</h3><p>შეკვეთის შემდეგ ნახავ საბანკო რეკვიზიტებს. დანიშნულებაში მიუთითე შეკვეთის ნომერი.</p></div>`;
+ const cur0=$('#form')?.elements.dl?.value;
+ $('#dlv').innerHTML=CONFIG.delivery.map((d,i)=>`<label><input type="radio" name="dl" value="${d.id}" ${(cur0?cur0===d.id:!i)?'checked':''}><span>${d.name}<br><small style="color:var(--muted)">${cur(d.fee)} · ${d.time}</small></span></label>`).join('')};
+drawDeliv();
+const dl=()=>CONFIG.delivery.find(d=>d.id===($('#form').elements.dl.value))||CONFIG.delivery[0];
+const drawSum=()=>{const L=lines();if(!L.length){$('#sum').innerHTML='<p class="empty">კალათა ცარიელია.</p><a class="btn ghost" href="#shop">კატალოგი</a>';return}
+ $('#sum').innerHTML=`<h3>შენი შეკვეთა</h3>${L.map(l=>`<div class="li"><img src="${l.col.im[0]}" alt=""><div><b>${l.p.name}</b><small>${l.col.n} · ${l.q} ც.</small></div><span class="price">${cur(l.sum)}</span></div>`).join('')}
+ <div class="tot"><span>ჩანთები</span><span>${cur(sub())}</span></div><div class="tot" style="border:0;padding:0"><span>მიწოდება (${dl().name})</span><span>${cur(dl().fee)}</span></div>
+ <div class="tot big"><span>სულ გადასახდელი</span><span>${cur(sub()+dl().fee)}</span></div>`};
+$('#dlv').addEventListener('change',drawSum);
+$('#form').addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+ if(!lines().length)return;
+ if(!f.checkValidity()){$('#err').hidden=false;f.querySelector(':invalid').focus();return}
+ $('#err').hidden=true;
+ const E=f.elements;const AB='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',rnd=new Uint8Array(6);crypto.getRandomValues(rnd);const o={no:'ELO-'+[...rnd].map(x=>AB[x%AB.length]).join(''),name:E.name.value.trim(),phone:E.phone.value.trim(),city:E.city.value.trim(),address:E.address.value.trim(),note:E.note.value.trim(),
+  dl:dl(),items:lines().map(l=>({name:l.p.name,col:l.col.n,q:l.q,sum:l.sum})),total:sub()+dl().fee};
+ try{const a=JSON.parse(localStorage.getItem('eloise-orders')||'[]');a.push({...o,at:new Date().toString()});localStorage.setItem('eloise-orders',JSON.stringify(a))}catch(err){}
+ cart=[];save();drawCart();f.reset();last=o;go('order')});
+
+/* order confirmation */
+let last=null;
+const orderText=o=>`შეკვეთა ${o.no}\n${o.items.map(i=>`${i.name} (${i.col}) × ${i.q} — ${cur(i.sum)}`).join('\n')}\nმიწოდება: ${o.dl.name} — ${cur(o.dl.fee)}\nსულ: ${cur(o.total)}\n${o.name}, ${o.phone}\n${o.city}, ${o.address}${o.note?'\nკომენტარი: '+o.note:''}`;
+/* bank-transfer payment: details come from the sheet's "პარამეტრები" tab (only sheet editors can change them) */
+const qs=v=>String(v);
+const payCard=(no,total)=>{const B=CONFIG.bank,ok=B.iban&&B.recipient;
+ const row=(l,v,cp,lab)=>`<div class="pr"><span>${l}</span><b>${v}</b>${cp?`<button class="cp" data-cp="${esc(cp)}">${lab||'კოპირება'}</button>`:''}</div>`;
+ return `<div class="bank">${ok?row('ბანკი',esc(B.bank||'—'))+row('მიმღები',esc(B.recipient),B.recipient)+row('IBAN',`<span class="iban">${esc(B.iban)}</span>`,B.iban.replace(/\s+/g,''),'IBAN-ის კოპირება'):row('საბანკო რეკვიზიტები','მალე დაემატება')}
+ ${row('გადასახდელი თანხა',cur(total),qs(total),'თანხის კოპირება')}${row('შეკვეთის ნომერი',esc(no),no,'ნომრის კოპირება')}</div>`};
+const paySteps=()=>`<ol class="psteps"><li>დააკოპირე <b>IBAN</b> და გახსენი შენი ბანკის აპლიკაცია.</li><li>გადარიცხვაში ჩასვი IBAN, მიმღები და <b>ზუსტი თანხა</b>.</li><li>დანიშნულებაში ჩაწერე <b>შეკვეთის ნომერი</b>.</li><li>გადარიცხვის შემდეგ ქვითარი გამოგვიგზავნე Instagram-ზე.</li></ol>
+ <p class="pnote">გადახდა ავტომატურად არ დასტურდება. შეკვეთა „გადახდის მოლოდინშია“ მანამ, სანამ თანხის მიღებას ანგარიშზე არ გადავამოწმებთ.</p>`;
+const payUrl=(no,total)=>location.href.split('#')[0]+'#pay-'+encodeURIComponent(no)+'-'+total;
+let qrLib=null;
+const loadQR=()=>qrLib||(qrLib=new Promise((res,rej)=>{if(window.qrcode)return res(window.qrcode);const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';s.onload=()=>res(window.qrcode);s.onerror=rej;document.head.append(s)}));
+const drawQR=(el,url)=>{if(!el)return;loadQR().then(q=>{const c=q(0,'M');c.addData(url);c.make();el.innerHTML=c.createSvgTag({cellSize:5,margin:2,scalable:true})}).catch(()=>{const g=el.closest('.paygrid');el.closest('.qr')?.remove();if(g)g.style.gridTemplateColumns='minmax(0,1fr)'})};
+const drawOk=()=>{const o=last;if(!o)return go('home');
+ $('#ok').innerHTML=`<div class="badge"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="m5 12 5 5 9-10"/></svg></div>
+ <h2>მადლობა, ${esc(o.name.split(' ')[0])}! შეკვეთა მიღებულია</h2>
+ <span class="st">გადახდის მოლოდინში · Awaiting payment</span>
+ <div class="paygrid">${payCard(o.no,o.total)}<div class="qr"><div id="qrBox" aria-label="QR კოდი გადახდის ინსტრუქციისთვის"></div><p>დაასკანერე ტელეფონით: გაიხსნება ამ შეკვეთის გადახდის ინსტრუქცია</p></div></div>
+ ${paySteps()}
+ <div class="row"><a class="btn" id="igGo" href="${CONFIG.igDirect}">გადავიხადე, გაგზავნე ქვითარი</a><button class="btn ghost" id="cpOrder">შეკვეთის ტექსტის კოპირება</button></div>
+ <p id="igNote" style="margin:0;font-size:13px;color:var(--muted)" hidden>შეკვეთის ტექსტი დაკოპირდა. Instagram-ში ჩასვი მესიჯის ველში.</p>`;
+ drawQR($('#qrBox'),payUrl(o.no,o.total));
+};
+const drawPay=key=>{const m=key.match(/^(ELO-[A-Z0-9]{4,10})-(\d{1,6}(?:\.\d{1,2})?)$/);
+ if(!m){$('#pay').innerHTML='<h2>ბმული არასწორია</h2><p>შეკვეთის ბმული ვერ ვიპოვეთ. დაგვიკავშირდი Instagram-ზე.</p>';return}
+ $('#pay').innerHTML=`<h2>შეკვეთა ${esc(m[1])}</h2><span class="st">გადახდის მოლოდინში · Awaiting payment</span>${payCard(m[1],+m[2])}${paySteps()}
+ <div class="row"><a class="btn" href="${CONFIG.igDirect}">ქვითრის გაგზავნა Instagram-ზე</a><a class="btn ghost" href="#home">მაღაზიაში დაბრუნება</a></div>`};
+const copyBtn=async t=>{const o=t.textContent;try{await navigator.clipboard.writeText(t.dataset.cp)}catch(err){const x=document.createElement('textarea');x.value=t.dataset.cp;document.body.append(x);x.select();try{document.execCommand('copy')}catch(e){}x.remove()}t.textContent='დაკოპირდა ✓';setTimeout(()=>t.textContent=o,1600)};
+$('#pay').addEventListener('click',e=>{const t=e.target.closest('[data-cp]');if(t)copyBtn(t)});
+$('#ok').addEventListener('click',e=>{const g=e.target.closest('#igGo');if(!g||!last)return;try{navigator.clipboard.writeText(orderText(last)).then(()=>{const n=$('#igNote');if(n)n.hidden=false},()=>{})}catch(err){}});
+$('#ok').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.id==='cpOrder'){t.dataset.cp=orderText(last)}if(t.dataset.cp)copyBtn(t)});
+
+/* router */
+const views=['home','shop','bag','checkout','order','pay'];
+function go(h){location.hash=h}
+const route=()=>{let h=location.hash.slice(1)||'home',v=h.startsWith('bag-')?'bag':h.startsWith('pay-')?'pay':h;if(!views.includes(v))v='home';
+ views.forEach(n=>$('#v-'+n).hidden=n!==v);document.body.classList.toggle('home',v==='home');
+ document.querySelectorAll('nav a[data-n]').forEach(a=>a.classList.toggle('on',a.dataset.n===v));
+ if(v==='shop')drawShop();if(v==='bag')drawBag(h.slice(4));if(v==='checkout')drawSum();if(v==='order')drawOk();if(v==='pay')drawPay(decodeURIComponent(h.slice(4)));
+ scrollTo(0,0)};
+addEventListener('hashchange',route);
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=a.dataset.go;
+ const s=()=>document.getElementById(id).scrollIntoView({behavior:RM?'auto':'smooth'});if(location.hash&&location.hash!=='#home'){location.hash='home';setTimeout(s,60)}else s()}));
+
+/* header: transparent over the hero, frosted after scrolling */
+const hdr=$('#hdr');const onScroll=()=>hdr.classList.toggle('solid',scrollY>40);addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+drawCart();route();
+/* products from Google Sheets (one row per bag colour; rows with the same id are one bag) */
+const parseCSV=t=>{const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}if(f||row.length){row.push(f);rows.push(row)}return rows};
+const HMAP={'id':'id','სახელი':'name','name':'name','ფასი':'price','price':'price','ფერი':'color','color':'color','ფერის კოდი':'code','color code':'code','ფოტოები':'photos','photos':'photos','აღწერა':'desc','description':'desc','დეტალები':'det','details':'det','ახალი':'new','new':'new','გაყიდულია':'sold','sold':'sold','კატეგორია':'cat','category':'cat'};
+const CMAP={'მხრის':'shoulder','ჯაჭვიანი':'chain','ჰობო':'hobo','გამორჩეული':'statement','shoulder':'shoulder','chain':'chain','hobo':'hobo','statement':'statement'};
+const yes=v=>/^(კი|yes|y|1|true|✓|x)$/i.test(v.trim());
+const pic=v=>{v=v.trim();if(!v)return'';const d=v.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/);if(d)return'https://drive.google.com/thumbnail?id='+d[1]+'&sz=w1600';if(/^https?:\/\//.test(v))return v;return IMGDIR+v.replace(/^img\//,'')};
+const loadSheet=async()=>{if(!CONFIG.sheetCsv)return;try{
+ const res=await fetch(CONFIG.sheetCsv,{cache:'no-store'});if(!res.ok)return;
+ const rows=parseCSV(await res.text()).filter(r=>r.some(x=>x.trim()));if(rows.length<2)return;
+ const H=rows.shift().map(h=>HMAP[h.trim().toLowerCase()]||HMAP[h.trim()]||'');const g=(r,k)=>{const i=H.indexOf(k);return i<0?'':(r[i]||'').trim()};
+ const M=new Map();
+ for(const r of rows){const id=g(r,'id').toLowerCase().replace(/\s+/g,'-');if(!id)continue;let p=M.get(id);
+  if(!p){p={id,name:g(r,'name'),price:+g(r,'price').replace(/[^\d.]/g,'')||0,desc:g(r,'desc'),det:g(r,'det').split(/[;\n]/).map(x=>x.trim()).filter(Boolean),tag:yes(g(r,'new'))?'ახალი':'',cat:CMAP[g(r,'cat').toLowerCase()]||'',sold:yes(g(r,'sold')),colors:[]};M.set(id,p)}
+  const im=g(r,'photos').split(/[,\n]/).map(pic).filter(Boolean);if(im.length)p.colors.push({n:g(r,'color')||'—',h:g(r,'code')||'#3f1018',im})}
+ const L=[...M.values()].filter(p=>p.name&&p.colors.length);if(!L.length)return;
+ L.forEach(p=>{if(p.sold)p.tag='გაყიდულია'});
+ P=L;colors=[...new Map(P.flatMap(p=>p.colors).map(c=>[c.n,c.h])).entries()];
+ drawHome();drawRack();
+ if(!$('#v-shop').hidden)drawShop();if(!$('#v-bag').hidden&&cp)drawBag(cp.id);drawCart();if(!$('#v-checkout').hidden)drawSum();
+}catch(e){}};
+loadSheet();
+const loadSettings=async()=>{if(!CONFIG.settingsCsv)return;try{const res=await fetch(CONFIG.settingsCsv,{cache:'no-store'});if(!res.ok)return;
+ const rows=parseCSV(await res.text());const K={};rows.slice(1).forEach(r=>{if(r[0])K[r[0].trim().toLowerCase()]=(r[1]||'').trim()});
+ const num=v=>{const n=parseFloat(String(v||'').replace(',','.').replace(/[^\d.]/g,''));return isFinite(n)?n:null};
+ CONFIG.bank={bank:K['ბანკი']||'',recipient:K['მიმღები']||'',iban:(K['iban']||'').toUpperCase()};
+ const t=num(K['მიწოდება თბილისში']),g=num(K['მიწოდება რეგიონებში']);if(t!==null)CONFIG.delivery[0].fee=t;if(g!==null)CONFIG.delivery[1].fee=g;
+ drawDeliv();if(!$('#v-checkout').hidden)drawSum();if(!$('#v-order').hidden)drawOk();if(!$('#v-pay').hidden)drawPay(decodeURIComponent(location.hash.slice(5)));if(!$('#v-bag').hidden&&cp)drawPD();
+}catch(e){}};
+loadSettings();
+}
+</script>
+</body>
+</html>
